@@ -1,4 +1,4 @@
-# **Spotters 🐕‍🦺 📷**
+# **Spotters 🐶 📷**
 
 Welcome to the Spotters documentation. The Spotters project aims to provide a comprehensive system for fully autonomous navigation on the Boston Dynamics Spot platform. Please view the relevant sections for explanations and guidance.
 

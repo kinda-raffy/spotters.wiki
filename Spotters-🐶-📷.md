@@ -6,7 +6,7 @@ Welcome to the Spotters documentation. The Spotters project aims to provide a co
 - [Architecture](#architecture.md) provides a structural overview of the project.
 - [Extensions](#extensions.md) outlines our plans for the project's development, including improvements and entirely new features.
 
-### Legend
+## Legend
 
 - **Bold** means this section is complete and up to date.
 - *Italics* mean the section is partially complete or outdated.

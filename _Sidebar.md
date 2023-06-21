@@ -1,3 +1,3 @@
 # Contents
 
-[Main]("main.md")
+[Main]("home.md")

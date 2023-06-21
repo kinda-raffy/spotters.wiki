@@ -4,9 +4,9 @@ Welcome to the Spotters documentation. The Spotters project aims to provide a co
 
 - [**Requirements**](Requirements) outlines the project's hardware and software prerequisites.
 - [**Installation**](Installation) documents the installation process and associated errors.
-- [*Execution*](#execution.md) explains how to run and interact with the project once it has been installed.
-- [Architecture](#architecture.md) provides a structural overview of the project.
-- [Extensions](#extensions.md) outlines our plans for the project's development, including improvements and entirely new features.
+- [*Execution*](Execution) explains how to run and interact with the project once it has been installed.
+- [Architecture](Architecture) provides a structural overview of the project.
+- [Extensions](Extensions) outlines our plans for the project's development, including improvements and entirely new features.
 
 ### Legend
 

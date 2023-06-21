@@ -1,4 +1,4 @@
-### <p align="center">[Spotters 🐶](Home)</p>
+## [Spotters 🐶](Home)
 
 ### Getting Started
 

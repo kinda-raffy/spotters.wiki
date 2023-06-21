@@ -1,0 +1,59 @@
+The execution process will differ slightly depending on the input devices used. The current process highlights the methodology required to use the sensor relay on iPhones. If the Spot Cam is being used, the [Connect to SensorRelay](#connect-to-sensorrelay) may be skipped.
+
+### **Connect to SensorRelay**
+
+Open the `Spot SensorRelay` on your iPhone device and, on your Ubuntu machine, create a dummy webcam device with the first command below. Next, use the second command to identify the device ID of the dummy webcam. The id will be listed in the `/dev/video[id]` format.
+
+```bash
+$ sudo modprobe v4l2loopback
+$ v4l2-ctl --list-devices
+```
+
+Then, define a pipeline to decode and convert the broadcasted stream from the sensor relay into the dummy device.
+
+```bash
+$ gst-launch-1.0 souphttpsrc location=http://[ip]:[port]/rgb ! jpegdec ! videoconvert ! v4l2sink device=/dev/video[number]
+```
+
+A `new clock` message will be outputted upon successful execution of the pipeline. For all other outputs, refer to [Execution Issues](#execution-issues).
+
+Before starting the Spotters project, ensure the video device id is correct in `spot_slam/launch/camera.launch`.
+
+### **Start Spotters**
+
+To run the Spotters project, use the following command to run all required nodes.
+
+```bash
+roslaunch spot_compose up.launch
+```
+
+### **Execution Issues**
+
+These are the errors we have encountered during our testing and their fixes is not exhaustive, and will likely grow as the project grows.
+
+#### **USB Cam Timeout**
+
+Occurs when the network between the sensor relay and the primary compute server has been disrupted. To resolve this, restart the sensor relay app and relaunch the spotters project.
+
+#### GStreamer connectivity issues
+
+In cases where gstreamer fails to connect to the sensor relay broadcast, follow the given checklist.
+
+- Ensure the sensor relay is running and broadcasting.
+- Ensure the command is syntactically correct.
+- Ensure the `ip` and `port` is correct.
+- Ensure the primary compute server is on the same network as the sensor relay.
+
+If the error persists after going through the above points, restart the sensor relay app. On iOS, this may be done by swiping up to the app drawer and flicking the sensor relay up from the screen. Afterwards, relaunch the app.
+
+From our experience, all errors are resolved by restarting the app and re-running the pipeline.
+
+In rare circumstances this does not resolve the error, remove the dummy camera device using `sudo modprobe -r v4l2loopback` and go through the [Connect to SensorRelay](#connect-to-sensorrelay) instructions again.
+
+#### **Octomap Errors (RANSAC)**
+
+Octomap uses a RANSAC technique to perform ground plane segmentation. This requires a large number of points to identify the ground plane. However, when the program initially starts, there is a lack aof registered features to perform this segmentation, and therefore a RANSAC related error may be shown. This error should resolve itself overtime, and preferably before the completing of the initialisation stage of the program.
+
+#### **Remote/One-off Issues with Spotters**
+
+In very rare cases, some nodes may fail with a non-descriptive error. Although this is unlikely and may not ever happen, it is good to know that the general practice of restarting the program will resolve most issues.

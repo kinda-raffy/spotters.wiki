@@ -1,6 +1,17 @@
+- [[Home]]
+
+# Getting Started
+
 - [[Requirements]]
 - [[Installation]]
 - [[Execution]]
+
+# Working with Spotters
+
 - [[Utilities]]
-- [[Architecture]]
 - [[Context]]
+
+# Understanding Spotters
+
+- [[Architecture]]
+

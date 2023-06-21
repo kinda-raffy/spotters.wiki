@@ -1,4 +1,4 @@
-- [[Home]]
+### [[Home]]
 
 ### Getting Started
 
@@ -9,9 +9,9 @@
 ### Working with Spotters
 
 - [[Utilities]]
-- [[Context]]
 
 ### Understanding Spotters
 
+- [[Context]]
 - [[Architecture]]
 

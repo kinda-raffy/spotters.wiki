@@ -1,4 +1,4 @@
-### [Hello](Home) 🐶
+### [Spotters 🐶](Home)
 
 ### Getting Started
 

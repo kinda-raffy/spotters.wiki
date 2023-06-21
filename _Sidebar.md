@@ -1,4 +1,4 @@
-### [[Home]] 🐶
+### [Hello](Home) 🐶
 
 ### Getting Started
 

@@ -1,3 +1,0 @@
-# Contents
-
-[Main]("home.md")

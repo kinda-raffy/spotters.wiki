@@ -1,3 +1,3 @@
 <p align="center">
-    2023 Spotters 🐶
+    `2023` **Spotters** 🐶
 </p>

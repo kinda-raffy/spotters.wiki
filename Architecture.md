@@ -1,3 +1,14 @@
+ - [System Overview](#system-overview)
+ - [Sensor Relay](#sensor-relay)
+ - [Compute Server](#compute-server)
+   - [User Control](#user-control)
+   - [Conductor Module](#conductor-module)
+   - [Navigator](#navigator)
+ - [Geography](#geography)
+ - [Cartographer](#cartographer)
+ - [Movement](#movement)
+ - [Safety + Robot Control](#safety--robot-control)
+
 ## System Overview
 
 Spotters follows a distributed model of computing to perform its operations. Computation is spread across three key nodes: the sensor relay, a primary server and Spot's internal computers.

@@ -14,5 +14,3 @@
 
 - [[Context]]
 - [[Architecture]]
-- [[Extensions]]
-

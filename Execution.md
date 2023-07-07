@@ -4,7 +4,7 @@ The execution process will differ slightly depending on the input devices used. 
   - [Connect to Sensor Relay](#connect-to-sensor-relay)
   - [Start Spotters](#start-spotters)
 - [Known Issues](#known-issues)
-  -[USB Cam Timeout](#usb-cam-timeout)
+  - [USB Cam Timeout](#usb-cam-timeout)
 
 ## **Execution Prodecure**
 

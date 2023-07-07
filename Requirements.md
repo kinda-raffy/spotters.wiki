@@ -1,4 +1,4 @@
-This section outlines the prerequisites for installing and executing the Spotters project. **These requirements should be met, and the requisite steps completed, before proceeding with [installation](installation.md)**.
+This section outlines the prerequisites for installing and executing the Spotters project. **These requirements should be met, and the requisite steps completed, before proceeding with [installation](Installation)**.
 
   - [**Hardware**](#hardware)
   - [**Cameras**](#cameras)

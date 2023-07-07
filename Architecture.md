@@ -21,7 +21,7 @@ Spotters is composed of distributed components, where computation is spread acro
 
 > Note: struck out text indicates that a feature is not yet implemented due to time constraints.
 
-The sensor relay is responsible for wirelessly transmitting visual and control data at high frequency and with low latency. The relay uses Spot's internal router to speak with the compute server, where data is processed and converted into robot movement commands. These commands are then passed to Spot's internal computer using remote procedure calls defined by the Boston Dynamics SDK. Each of these primary nodes are outlined in more detail below.
+The sensor relay represents a device (in our case, an iPhone) responsible for wirelessly transmitting visual and control data at high frequency and with low latency. The control data is derived from the device's internal measurement unit (IMU), which is not fully integrated at present. The relay uses Spot's internal router to speak with the compute server, where data is processed and converted into robot movement commands. These commands are then passed to Spot's internal computer using remote procedure calls defined by the Boston Dynamics SDK. Each of these primary nodes are outlined in more detail below.
 
 ## **Sensor Relay**
 

@@ -121,7 +121,7 @@ This concludes the project installation; for a guide running the project, please
 Using the installation script we've provided will install and initialise the entire project in one pass. **We recommend against its use for your first installation.** However, for repeated installs on different machines, for example, this method is much more expedient. The following command executes the script; be prepared to input your password when prompted, and possibly again if more than fifteen minutes elapse. If the script terminates in error for any reason, refer to the [corresponding explanation](#installation-procedure) or to the [error section](#installation-issues).
 
 ```bash
-cd ~/spotters/docs/install.bash
+wget -O - https://gist.githubusercontent.com/kinda-raffy/54b0d8390402c6f64b9bc95e3ddc0712/raw/e49d776ed360487a070ff18b8c298cb424f394b4/spotters_install.bash | bash
 ```
 
 ## **Known Issues**

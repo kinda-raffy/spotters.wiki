@@ -1,15 +1,15 @@
- - [System Overview](#system-overview)
- - [Sensor Relay](#sensor-relay)
- - [Compute Server](#compute-server)
-   - [User Control](#user-control)
-   - [Conductor Module](#conductor-module)
-   - [Navigator](#navigator)
- - [Geography](#geography)
- - [Cartographer](#cartographer)
- - [Movement](#movement)
- - [Safety + Robot Control](#safety--robot-control)
+ - [**System Overview**](#system-overview)
+ - [**Sensor Relay**](#sensor-relay)
+ - [**Compute Server**](#compute-server)
+   - [**User Control**](#user-control)
+   - [**Conductor Module**](#conductor-module)
+   - [**Navigator**](#navigator)
+ - [**Geography**](#geography)
+ - [**Cartographer**](#cartographer)
+ - [**Movement**](#movement)
+ - [**Safety and Robot Control**](#safety-and-robot-control)
 
-## System Overview
+## **System Overview**
 
 Spotters follows a distributed model of computing to perform its operations. Computation is spread across three key nodes: the sensor relay, a primary server and Spot's internal computers.
 
@@ -17,29 +17,29 @@ Spotters follows a distributed model of computing to perform its operations. Com
 
 The sensor relay ensures a consistent stream of high frequency data is being transmitted over a low latency wireless connection. The relay piggy backs off of Spot's internal router to speak with the compute server, where data is processed and converted into actionable robot commands. These commands are then given to Spot's computer through remote procedure calls defined by the bosdyn SDK.
 
-## Sensor Relay
+## **Sensor Relay**
 
 Currently, the sensor relay transmits a live video feed alongside device gyroscope and accelerometer data. A planned expansion of the sensor relay will also incorporate a device's microphone and speakers. The device representing the sensor relay must be mounted in front of the four screws on Spot's forehead to ensure proper dot projection and sensor fusion on the compute server. The sensor relay must be calibrated using either [OpenCV](http://wiki.ros.org/camera_calibration) (camera only) or [Kalibr](https://www.youtube.com/watch?v=rBT5O5TEOV4) (camera and IMU). Calibration allows Spotters to normalise images for consistent analysis across a diversity of lens and camera types. Kalibr performs additional calibartion of the IMU, and estimates the realtive transforamtions from the base camera frame and the IMU sensors on the sensor relay. The calibration files may be found under `spot_slam/config` under either Monocular or MonocularInertial and are read in through slam.launch under `launch/`. Proper calibration of sensor instruments is crucial for proper spatial operations. Calibration of some sensors, such as the MEMS-Gyroscope used by the sensor relay, is known to take upwards of 20 hours to account for the large noise and walk consistent with electornic gyroscopes.
 
-## Compute Server
+## **Compute Server**
 
 The compute server represents the primary computer running both the Spotters program and roscore. An internal architectural diagram below describes the primary workings of the compute server.
 
 <img width="1088" alt="Architectural_Overview" src="https://github.com/kinda-raffy/spotters/assets/81792786/ead0dbe3-d77d-40d9-9fd6-b14c73095b94">
 
-> Note: striked text are features that has not been implemented due to time constraints.
+> Note: striked out text indicates that a feature is not yet implemented, due to time constraints.
 
 As a brief overview, the compute server consists of a diverse set of modules and pipes. Pipes are described as a series of smaller modules that incrementally contribute to a larger pipeline. For message passing between modules, the Spotters program relies heavily on the pub/sub model of communication. This allows the spotters program to continue operating at some limited capacity when a module fails as modules are decoupled and runs independantly from each other. Message passing alongside other asynchrous tasks, such as multiple smaller nodes that make up a module and logging, is provided by ROS.
 
-### User Control
+### **User Control**
 
 We begin at the user control module. This module is an abstract over a real world user (a nurse or hospital administrator) that is interfacing with the spotters program. Currently, this module consists of our custom rViz implementation, where a user may place a goal position and orientation across a visualised map. In addition, the user control module is responsible for robot safety. This encompasses leases, eStop and motor safety. When the user plots a goal, the goal is sent to the conductor module.
 
-### Conductor Module
+### **Conductor Module**
 
 The conductor is tasked with managing  high level operations of the spotters program. Accordingly, the conductor ensures proper health of the system. An example of this might be to ensure an actionable understanding of the robot's environment, with the lack thereof will force the conductor into recovery behaviours to gain a better understanding environment. These recovery behaivours have been partially implemented due to time limitations, but includes an initialisation stage, where the robot will incrementally rotate if no known map exists when the robot boots up. After ensuring a proper navigable environment, the conductor forwards the goal node to the navigator.
 
-### Navigator
+### **Navigator**
 
 The navigator receives a goal node from the conductor as a `PoseStamped` message. The navigator is responsible for navigating towards this goal node in an existing map it receives from the geography pipeline.
 
@@ -55,7 +55,7 @@ When a new map is created or merged into a larger previous map, we implement goa
 
 Another planned recovery sequence aims to cover situations in which localisation is lost temporarily. Creating new maps is discouraged, as the program may lose some accuracy between every newly created map. If this is repeated along a prolonged duration, the slight goal positioning error during each map switch may grow into unhealthy margins. To counteract this, the robot will attempt to proactively attempt to regain localisation to the existing map rather then creating a new one. This is done by yawing the body in the direction of the last known turn. A slight roll is added to dramatise the difference in frames which allows for better feature detection. If localisation is not regained, the robot will walk a short distance backwards to increase its field of view, in an attempt to factor in more known features into the scene. This process occurs once, and in case localisation is not gained, a new map is created under the fallback new/merge map recovery sequences. Although this is not strictly required, encountering for when localisation has been lost will greatly increase the lifelong accuracy of the program.
 
-## Geography
+## **Geography**
 
 The geography pipeline describes a series of modules that is responsible for producing a navigable map from a raw 3D point cloud.
 
@@ -67,16 +67,16 @@ When the geography pipeline receives a set of points, it pre-filters any erroneo
 
 To create the map, we take a 2D slice of the octree. This slice should be taken at the body height of the robot and is determined when the robot stands up. To create the slice, the sparse voxel grid is raytraced towards the origin of the map into a 2D occupancy grid. As the voxel grid is derived from a sparse point cloud, the initial 2D map will have spots of occupied cells with no idea of walls or continous boudarieas. As a result, a new map must be created from this initial map that factors in these estimated boundaries. This will prevent the navigator from creating invalid paths through furnitures and walls in which it doesn't see a continous line of features. We perform this estimation through the process of 'hulling' the 2D slice. To simplify, we calculate alpha hulls for the entire map, store these polygons into a rtree, and then draw a new map iteratively by checking whether a point is within a polygon within the rtree. The resulting map is sent to the navigator for planning.
 
-## Cartographer
+## **Cartographer**
 
 The cartographer holds a key role in synchronising the `spot_slam` module to the geography pipeling. As the slam algorithm can create new maps dynamically, we need to ensure we are not currently processing or naviagating off of an outdated map. The cartographer does this by parsing the feature cloud data to detect dramatic changes, and if there is, resetting the stored octree to take in a new map. This is critical, as it isolates map storage into seperate octree. Future extension will see the cartographer saving seperate instances of the octree into `fragments`. These fragments will then be operated upon depending on the changing `spot_slam` status.
 
 <img width="672" alt="Cartographer_Overview" src="https://github.com/kinda-raffy/spotters/assets/81792786/b9ed45d6-9f58-4f00-a921-70ac7a3a58a3">
 
-## Movement
+## **Movement**
 
 The movement module is responsible for all motor movement on the spot robot by the spotters program. This centralised module ensures an isolated stream of movement commands, without conflicting commands being sent asyncrhonously from different modules. A primary functionality of `spot_move` is navigating upon a given `Path` message. The movement module will analyse the path, perform resolution downsampling and ensure the proper execution of a path meassage. This involves handling cases where a new path is received but a current one is still executing, breaking up the path to individual pose commads, extrapolating yaw and ensuring a proper action server connection. The movement module also exposes an independant pose api, where individual movement commands may be sent.
 
-## Safety + Robot Control
+## **Safety and Robot Control**
 
 The Safety & Robot Control module is encompassed by our fork of `spot_ros`, namely `spot_driver`, `spot_description` and `spot_msgs`. This module is primarily responsible for low-level application details such as holding and managing lease, eStops, responding to heart-beat messages and controlling motor power authority. Our fork extends the tf tree to encompass frames required by the spotters program. This is a breaking change and the fork should be continously integrated as the parent repository gets updated.

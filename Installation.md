@@ -1,13 +1,13 @@
 This section details the project installation and initialisation; **please ensure the project [requirements](Requirements) are met before proceeding.** Known errors and their solutions are outlined in the [issues](#known-issues) section below. We have also provided an [installation script](install.bash) which performs the entire installation process outlined below; we strongly recommend performing installation manually to begin with. Once installation is complete, you are ready for [execution](execution.md).
 
-  - [Installation Procedure](#installation-procedure)
-    - [Installation Script](#installation-script)
-  - [Known Issues](#known-issues)
-    - [Python Packages Not Found](#python-packages-not-found)
-    - [Failed to Build SLAM](#failed-to-build-slam)
-    - [Failed to Detect Successful Installation](#failed-to-detect-successful-installation)
-    - [Build Errors](#build-errors)
-    - [Build Warnings](#build-warnings)
+  - [**Installation Procedure**](#installation-procedure)
+    - [**Installation Script**](#installation-script)
+  - [**Known Issues**](#known-issues)
+    - [**Python Packages Not Found**](#python-packages-not-found)
+    - [**Failed to Build SLAM**](#failed-to-build-slam)
+    - [**Failed to Detect Successful Installation**](#failed-to-detect-successful-installation)
+    - [**Build Errors**](#build-errors)
+    - [**Build Warnings**](#build-warnings)
 
 ## **Installation Procedure**
 

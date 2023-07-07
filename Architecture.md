@@ -77,7 +77,7 @@ To create the map, we take a 2D slice of the octree. This slice should be taken 
 
 ## **Cartographer**
 
-The cartographer holds a key role in synchronising the `spot_slam` module to the geography pipeling. As the slam algorithm can create new maps dynamically, we need to ensure we are not currently processing or naviagating off of an outdated map. The cartographer does this by parsing the feature cloud data to detect dramatic changes, and if there is, resetting the stored octree to take in a new map. This is critical, as it isolates map storage into seperate octree. Future extension will see the cartographer saving seperate instances of the octree into `fragments`. These fragments will then be operated upon depending on the changing `spot_slam` status.
+The cartographer module synchronises the `spot_slam` module with the geography pipeline. Since the SLAM algorithm can create new maps dynamically, we need to ensure we are not currently processing or navigating with an outdated map. The cartographer does this by parsing the feature cloud data to detect dramatic changes: if any are found, the octree (which stores the point cloud data) is reset to accomodate a new map. This is critical because it isolates map storage into separate octree structures. Future extensions will see the cartographer saving seperate instances of the octree into fragments which will then be operated upon depending on the `spot_slam` status.
 
 <p align="center">
 <img width="848" alt="Cartographer_Overview" src="https://github.com/kinda-raffy/spotters/assets/81792786/2b47758b-035e-47a6-b1af-cf788ecdc6fa">
@@ -85,7 +85,7 @@ The cartographer holds a key role in synchronising the `spot_slam` module to the
 
 ## **Movement**
 
-The movement module is responsible for all motor movement on the spot robot by the spotters program. This centralised module ensures an isolated stream of movement commands, without conflicting commands being sent asyncrhonously from different modules. A primary functionality of `spot_move` is navigating upon a given `Path` message. The movement module will analyse the path, perform resolution downsampling and ensure the proper execution of a path meassage. This involves handling cases where a new path is received but a current one is still executing, breaking up the path to individual pose commads, extrapolating yaw and ensuring a proper action server connection. The movement module also exposes an independant pose api, where individual movement commands may be sent.
+The movement module is responsible for all motor movement of the Spot platform. This centralised module provides an isolated stream of movement commands, without conflicting commands being sent asynchronously from different modules. A primary functionality of this module is moving along a path towards the goal position. It will analyse the path, perform resolution downsampling (so that the difference between successive poses is not too small for reliable movement) and enact the corresponding movements. This involves handling cases where a new path is received but a current one is still executing, breaking up the path into individual pose commands, extrapolating the necessary yaw between positions and ensuring a proper action server connection. It also exposes an independent pose API supporting individual movement commands.
 
 ## **Safety and Robot Control**
 

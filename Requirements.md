@@ -8,7 +8,7 @@ This section outlines the prerequisites for installing and executing the Spotter
     - [**Spot Cam**](#spot-cam)
   - [**Software**](#software)
     - [**Ubuntu**](#ubuntu)
-    - [**ROS &amp; Build Tools**](#ros-amp-build-tools)
+    - [**ROS &amp; Build Tools**](#ros-&amp;-build-tools)
 
 ## **Hardware**
 

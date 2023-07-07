@@ -14,6 +14,8 @@
 Spotters follows a distributed model of computing to perform its operations. Computation is spread across three key nodes: the sensor relay, a primary server and Spot's internal computers.
 
 <img width="1152" alt="System_Overview" src="https://github.com/kinda-raffy/spotters/assets/81792786/ac37c02a-3efa-42a3-9e1a-b181f4fb7938">
+<br>
+> Note: struck out text indicates that a feature is not yet implemented due to time constraints.
 
 The sensor relay ensures a consistent stream of high frequency data is being transmitted over a low latency wireless connection. The relay piggy backs off of Spot's internal router to speak with the compute server, where data is processed and converted into actionable robot commands. These commands are then given to Spot's computer through remote procedure calls defined by the bosdyn SDK.
 
@@ -26,8 +28,6 @@ Currently, the sensor relay transmits a live video feed alongside device gyrosco
 The compute server represents the primary computer running both the Spotters program and roscore. An internal architectural diagram below describes the primary workings of the compute server.
 
 <img width="1088" alt="Architectural_Overview" src="https://github.com/kinda-raffy/spotters/assets/81792786/ead0dbe3-d77d-40d9-9fd6-b14c73095b94">
-
-> Note: striked out text indicates that a feature is not yet implemented, due to time constraints.
 
 As a brief overview, the compute server consists of a diverse set of modules and pipes. Pipes are described as a series of smaller modules that incrementally contribute to a larger pipeline. For message passing between modules, the Spotters program relies heavily on the pub/sub model of communication. This allows the spotters program to continue operating at some limited capacity when a module fails as modules are decoupled and runs independantly from each other. Message passing alongside other asynchrous tasks, such as multiple smaller nodes that make up a module and logging, is provided by ROS.
 

@@ -13,7 +13,9 @@
 
 Spotters follows a distributed model of computing to perform its operations. Computation is spread across three key nodes: the sensor relay, a primary server and Spot's internal computers.
 
+<p align="center">
 <img width="1152" alt="System_Overview" src="https://github.com/kinda-raffy/spotters/assets/81792786/ac37c02a-3efa-42a3-9e1a-b181f4fb7938">
+</p>
 
 > Note: struck out text indicates that a feature is not yet implemented due to time constraints.
 
@@ -27,7 +29,9 @@ Currently, the sensor relay transmits a live video feed alongside device gyrosco
 
 The compute server represents the primary computer running both the Spotters program and roscore. An internal architectural diagram below describes the primary workings of the compute server.
 
+<p align="center">
 <img width="1088" alt="Architectural_Overview" src="https://github.com/kinda-raffy/spotters/assets/81792786/ead0dbe3-d77d-40d9-9fd6-b14c73095b94">
+</p>
 
 As a brief overview, the compute server consists of a diverse set of modules and pipes. Pipes are described as a series of smaller modules that incrementally contribute to a larger pipeline. For message passing between modules, the Spotters program relies heavily on the pub/sub model of communication. This allows the spotters program to continue operating at some limited capacity when a module fails as modules are decoupled and runs independantly from each other. Message passing alongside other asynchrous tasks, such as multiple smaller nodes that make up a module and logging, is provided by ROS.
 
@@ -43,15 +47,17 @@ The conductor is tasked with managing  high level operations of the spotters pro
 
 The navigator receives a goal node from the conductor as a `PoseStamped` message. The navigator is responsible for navigating towards this goal node in an existing map it receives from the geography pipeline.
 
+<p align="center">
 <img width="1168" alt="Navigator_Overview" src="https://github.com/kinda-raffy/spotters/assets/81792786/68fc0289-e580-4e25-954a-05d057455648">
+</p>
 
 The navigator uses the robot location and an occupancy map it receives from the geography pipeline to plot a valid path through the occupancy map. Before it is able to create a path, it first converts the occupancy map represented as a grid to a graph. It then runs a D* Lite algorithm to iteratively calculate the shortest path to the goal node. The shortest path in the graph is then translated into a real world `Path` message that represents an array of real world coordinates on the occupancy map. To ensure efficent computation, our D* Lite algorithm is able to recompute the path around only the areas of the map that has recently changed. In addition, lazy computation of the path of only the immediate local environment prevents a large portion of unnecessary computation over distant map changes that might rechange as the robot moves closer to the goal. This is especially important as a monocular camera is known to be somewhat inaccurate over very large distances.
 
 There might be cases where the robot loses localisation of its base map. This map happen if the robot turns into a featureless environment or turns to quickly with a low camera frame rate. Sudden movements may also cause motion blur, which prevents features being tracked during that duration. This will cause a short loss in localisation. When localisation is lost, `spot_slam` will first wait for ~5 seconds to regain localisation. If localisation is not reached during this time, the slam algorithm will create a new blank map from scratch. The slam algorithm will then try to proactively merge this newly created map to any maps it has created in the past but has lost localistation is lost. As soon as the number of overalpping features reaches a threshold, the two maps will merge together into a single base map. This map will then be activated for active navigation. Accordingly, it is important for the navigator to be aware of when localisation is lost and a new map is created, merged or stays the same. This is because the goal node is always placed relative to the active map at that time, but as that map is potentially lost, the goal must persist across multiple maps while always being relative to the current active map. This is handled by a set of recovery behaviors specific to the navigator.
 
-<div style="text-align: center;">
+<p align="center">
 <img width="544" alt="Navigator_Recovery_Sequences" src="https://github.com/kinda-raffy/spotters/assets/81792786/1ba95e90-3113-4ffa-beb2-b3036a6583f8">
-</div>
+</p>
 
 When a new map is created or merged into a larger previous map, we implement goal persistence by determine the last known goal and robot location. We then use these two locations to determine the position of the goal on the new base map. As the origin of the new map will always be at the last known robot's location on the previous map, we can subtract the goal postion on the previous map and the robot's last location on the previous map to determine the goal on the new map. This goal node is then plotted onto a new graph traversal, at which point the navigator replans a path from scratch on the new map. Currently, this is the only recovery sequence method that has been implemented.
 
@@ -61,7 +67,9 @@ Another planned recovery sequence aims to cover situations in which localisation
 
 The geography pipeline describes a series of modules that is responsible for producing a navigable map from a raw 3D point cloud.
 
+<p align="center">
 <img width="1664" alt="Geography_Overview" src="https://github.com/kinda-raffy/spotters/assets/81792786/1fbe4cd9-65c2-4142-a0dd-35af966281b8">
+</p>
 
 The carotgrapher publishes a set of standardised point clouds in 3D space. For navigation to occur, this raw point cloud must be processed into a water-tight occupancy map. To do this, the geography pipeline is seperated into two seperate categories: filtering and storage (top half of the pipeline) and processing and map extrapolation (bottom half). These categories may be treated as mini pipelines within the larger geography pipeline and can run independently of the other.
 
@@ -73,7 +81,9 @@ To create the map, we take a 2D slice of the octree. This slice should be taken 
 
 The cartographer holds a key role in synchronising the `spot_slam` module to the geography pipeling. As the slam algorithm can create new maps dynamically, we need to ensure we are not currently processing or naviagating off of an outdated map. The cartographer does this by parsing the feature cloud data to detect dramatic changes, and if there is, resetting the stored octree to take in a new map. This is critical, as it isolates map storage into seperate octree. Future extension will see the cartographer saving seperate instances of the octree into `fragments`. These fragments will then be operated upon depending on the changing `spot_slam` status.
 
+<p align="center">
 <img width="672" alt="Cartographer_Overview" src="https://github.com/kinda-raffy/spotters/assets/81792786/b9ed45d6-9f58-4f00-a921-70ac7a3a58a3">
+</p>
 
 ## **Movement**
 
@@ -83,4 +93,6 @@ The movement module is responsible for all motor movement on the spot robot by t
 
 The Safety & Robot Control module is encompassed by our fork of `spot_ros`, namely `spot_driver`, `spot_description` and `spot_msgs`. This module is primarily responsible for low-level application details such as holding and managing lease, eStops, responding to heart-beat messages and controlling motor power authority. Our fork extends the tf tree to encompass frames required by the spotters program. This is a breaking change and the fork should be continously integrated as the parent repository gets updated. An overview of the modified TF tree is shown below as reference.
 
+<p align="center">
 <img width="1172" alt="TF-Tree" src="https://github.com/kinda-raffy/spotters/assets/81792786/db77a8ea-07fb-4bca-9014-5228fa7b8a76">
+</p>

@@ -14,7 +14,7 @@
 Spotters follows a distributed model of computing to perform its operations. Computation is spread across three key nodes: the sensor relay, a primary server and Spot's internal computers.
 
 <img width="1152" alt="System_Overview" src="https://github.com/kinda-raffy/spotters/assets/81792786/ac37c02a-3efa-42a3-9e1a-b181f4fb7938">
-<br>
+
 > Note: struck out text indicates that a feature is not yet implemented due to time constraints.
 
 The sensor relay ensures a consistent stream of high frequency data is being transmitted over a low latency wireless connection. The relay piggy backs off of Spot's internal router to speak with the compute server, where data is processed and converted into actionable robot commands. These commands are then given to Spot's computer through remote procedure calls defined by the bosdyn SDK.

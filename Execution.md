@@ -44,11 +44,11 @@ roslaunch spot_compose up.launch
 
 These are the errors we have encountered during our testing and their fixes is not exhaustive, and will likely grow as the project grows.
 
-#### **USB Cam Timeout**
+### **USB Cam Timeout**
 
 Occurs when the network between the sensor relay and the primary compute server has been disrupted. To resolve this, restart the sensor relay app and relaunch the spotters project.
 
-#### GStreamer Connectivity Issues
+### GStreamer Connectivity Issues
 
 In cases where `gstreamer` fails to connect to the sensor relay broadcast, follow this checklist:
 
@@ -63,10 +63,10 @@ From our experience, all errors are resolved by restarting the app and re-runnin
 
 In rare circumstances this does not resolve the error, remove the dummy camera device using `sudo modprobe -r v4l2loopback` and go through the [Connect to Sensor Relay](#connect-to-sensor-relay) instructions again.
 
-#### **Octomap RANSAC Errors**
+### **Octomap RANSAC Errors**
 
 Octomap uses a RANSAC technique to perform ground plane segmentation. This requires a large number of points to identify the ground plane. However, when the program initially starts, there is a lack aof registered features to perform this segmentation, and therefore a RANSAC related error may be shown. This error should resolve itself overtime, and preferably before the completing of the initialisation stage of the program.
 
-#### **Isolated Failures**
+### **Isolated Failures**
 
 In very rare cases, some nodes may fail with a non-descriptive error. This is very unlikely, but it's worth noting that restarting the program should resolve all issues in this instance.

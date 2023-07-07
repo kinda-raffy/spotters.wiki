@@ -6,7 +6,8 @@
 - [**Known Issues**](#known-issues)
   - [**USB Cam Timeout**](#usb-cam-timeout)
   - [**GStreamer Connectivity Issues**](#gstreamer-connectivity-issues)
-  - [**Octomap Errors (RANSAC)**](#octomap-errors-(ransac))
+  - [**Octomap Errors: RANSAC**](#octomap-errors:-ransac)
+  - [**Isolated Failures**](#isolated-failures)
 
 ## **Execution Prodecure**
 
@@ -62,10 +63,10 @@ From our experience, all errors are resolved by restarting the app and re-runnin
 
 In rare circumstances this does not resolve the error, remove the dummy camera device using `sudo modprobe -r v4l2loopback` and go through the [Connect to Sensor Relay](#connect-to-sensor-relay) instructions again.
 
-#### **Octomap Errors (RANSAC)**
+#### **Octomap Errors: RANSAC**
 
 Octomap uses a RANSAC technique to perform ground plane segmentation. This requires a large number of points to identify the ground plane. However, when the program initially starts, there is a lack aof registered features to perform this segmentation, and therefore a RANSAC related error may be shown. This error should resolve itself overtime, and preferably before the completing of the initialisation stage of the program.
 
-#### **Remote and One-off Issues with Spotters**
+#### **Isolated Failures**
 
 In very rare cases, some nodes may fail with a non-descriptive error. This is very unlikely, but it's worth noting that restarting the program should resolve all issues in this instance.

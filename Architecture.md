@@ -1,4 +1,4 @@
-This section outlines Spotters' conceptual structure, the relationships between each component and the flow of execution. It is not mandatory information for [configuring](Installation) or [executing](Execution) the project.
+This section outlines Spotters' conceptual structure, the relationships between each component and the flow of execution. It is not mandatory information for [installing](Installation) or [executing](Execution) the project.
 
 - [**System Overview**](#system-overview)
  - [**Sensor Relay**](#sensor-relay)
@@ -13,7 +13,7 @@ This section outlines Spotters' conceptual structure, the relationships between 
 
 ## **System Overview**
 
-Spotters follows a distributed model of computing to perform its operations. Computation is spread across three key nodes: the sensor relay, a primary server and Spot's internal computers.
+Spotters is composed of distributed components, where computation is spread across three key nodes: the sensor relay, a primary server and Spot's internal computers. The diagram below outlines the relationships between these key elements and thus the structure of the system at large.
 
 <p align="center">
 <img width="1300" alt="System_Overview" src="https://github.com/kinda-raffy/spotters/assets/81792786/5e5e9ab5-ea07-426a-9c63-d6028ee92c16">

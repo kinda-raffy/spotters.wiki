@@ -29,13 +29,11 @@ The sensor relay is a device (an iPhone, in our case) that transmits a live vide
 
 ## **Compute Server**
 
-The compute server represents the primary computer running both `roscore` and the Spotters program. The architectural diagram below describes the internal organisation of and movement of information through the compute server.
+The compute server represents the primary computer running both `roscore` and the Spotters program. The architectural diagram below describes the internal organisation of and movement of information through the compute server. The server is a diverse set of modules and pipes. Pipes are series of smaller modules that perform incremental operations as part of a larger pipeline. For message passing between modules, the Spotters program relies heavily on ROS publishers and subscribers: pulishers push information of a certain type to a topic, and subscribers listen for these messages. This allows the Spotters to continue operating at some limited capacity when a module fails as modules are largely decoupled and execute independently. The ROS systems also support asynchrous tasks, such as logging and the creation of a module's smaller constituent nodes.
 
 <p align="center">
 <img width="1269" alt="Architectural_Overview" src="https://github.com/kinda-raffy/spotters/assets/81792786/65b9e9bc-be13-427f-9109-4ab4db969903">
 </p>
-
-As a brief overview, the compute server consists of a diverse set of modules and pipes. Pipes are described as a series of smaller modules that incrementally contribute to a larger pipeline. For message passing between modules, the Spotters program relies heavily on the pub/sub model of communication. This allows the spotters program to continue operating at some limited capacity when a module fails as modules are decoupled and runs independantly from each other. Message passing alongside other asynchrous tasks, such as multiple smaller nodes that make up a module and logging, is provided by ROS.
 
 ### **User Control**
 

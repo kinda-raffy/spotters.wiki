@@ -5,6 +5,8 @@ The execution process will differ slightly depending on the input devices used. 
   - [**Start Spotters**](#start-spotters)
 - [**Known Issues**](#known-issues)
   - [**USB Cam Timeout**](#usb-cam-timeout)
+  - [**GStreamer Connectivity Issues**](#gstreamer-connectivity-issues)
+  - [**Octomap Errors (RANSAC)**](#octomap-errors-(ransac))
 
 ## **Execution Prodecure**
 
@@ -45,7 +47,7 @@ These are the errors we have encountered during our testing and their fixes is n
 
 Occurs when the network between the sensor relay and the primary compute server has been disrupted. To resolve this, restart the sensor relay app and relaunch the spotters project.
 
-#### GStreamer connectivity issues
+#### GStreamer Connectivity Issues
 
 In cases where `gstreamer` fails to connect to the sensor relay broadcast, follow this checklist:
 

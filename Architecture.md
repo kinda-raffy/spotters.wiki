@@ -1,4 +1,4 @@
-This section outlines Spotters' conceptual structure, the relationships between each component and the flow of execution. It is not mandatory information for [installing](Installation) or [executing](Execution) the project. This is not a technical overview; it only covers Spotters' architecture at a high level, and does not detail its implementation.
+This section outlines Spotters' conceptual structure, the relationships between each component and the flow of execution. It is not mandatory information for [installing](Installation) or [executing](Execution) the project. This is not a technical overview; it only covers Spotters' architecture at a high level, and does not detail its implementation. Plans for future developments are also outlined where appropriate.
 
 - [**System Overview**](#system-overview)
  - [**Sensor Relay**](#sensor-relay)
@@ -37,11 +37,11 @@ The compute server represents the primary computer running both `roscore` and th
 
 ### **User Control**
 
-The control module is an abstraction over a real world user that is using Spotters. Currently, this module consists of our custom RViz configuration, where a user may place a goal position and orientation across a visualised map. This module is also responsible for robot safety, which involves managing leases, eStop commands and motor safety. When the user plots a goal, the goal is sent to the conductor module. At present, this input method is quite obtuse for the end user, so we have some high-priority plans to improve this module for usability, including the possible development of a dedicated mobile or desktop application.
+The control module is an abstraction over a real world user that is using Spotters. Currently, this module consists of our custom RViz configuration, where a user may place a goal position and orientation across a visualised map. This module is also responsible for robot safety, which involves managing leases, stop commands and motor safety. When the user plots a goal, the goal is sent to the conductor module. At present, this input method is quite obtuse for the end user, so we have some high-priority plans to improve this module for usability, including the possible development of a dedicated mobile or desktop application.
 
 ### **Conductor Module**
 
-The conductor manages Spotters' high level operations and, in doing so, aims to maintain a healthy system status. For example, the conductor manages the robot's understanding of and position inside its environment and, if localisation is lost, initiates recovery behaviours to regain or rebuild this understanding. These recovery behaivours have been partially implemented due to time limitations, but includes an initialisation stage, where the robot will incrementally rotate if no known map exists when the robot boots up. After ensuring a proper navigable environment, the conductor forwards the goal node to the navigator.
+The conductor manages Spotters' high level operations and, in doing so, aims to maintain a healthy system status. It does this by taking the robot status (the state of and its position within the map, SLAM status, etc.) and enacting the most contextually appropriate behaviour. For example, the conductor manages the robot's understanding of and position inside its environment and, if localisation is lost, initiates recovery behaviours to regain or rebuild this understanding. Possible behaviours also account for initialisation, where the robot will incrementally rotate and move around to generate a new map when one doesn't exist, usually after the robot boots up. After mapping the navigable environment, the conductor forwards the goal position to the navigator. Behaviours are only partially implemented at present due to previous time constraints; those that exist are detailed as part of the navigator module.
 
 ### **Navigator**
 

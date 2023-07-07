@@ -1,8 +1,8 @@
-This section details the project installation and initialisation; **please ensure the project [requirements](requirements.md) are met before proceeding.** Known errors and their solutions are outlined in the [installation issues](#installation-issues) section below. We have also provided an [installation script](install.bash) which performs the entire installation process outlined below; we strongly recommend performing installation manually to begin with. Once installation is complete, you are ready for [execution](execution.md).
+This section details the project installation and initialisation; **please ensure the project [requirements](Requirements) are met before proceeding.** Known errors and their solutions are outlined in the [issues](#known-issues) section below. We have also provided an [installation script](install.bash) which performs the entire installation process outlined below; we strongly recommend performing installation manually to begin with. Once installation is complete, you are ready for [execution](execution.md).
 
   - [Installation Procedure](#installation-procedure)
     - [Installation Script](#installation-script)
-  - [Installation Issues](#installation-issues)
+  - [Known Issues](#known-issues)
     - [Python Packages Not Found](#python-packages-not-found)
     - [Failed to Build SLAM](#failed-to-build-slam)
     - [Failed to Detect Successful Installation](#failed-to-detect-successful-installation)
@@ -124,7 +124,7 @@ Using the installation script we've provided will install and initialise the ent
 cd ~/spotters/docs/install.bash
 ```
 
-## **Installation Issues**
+## **Known Issues**
 
 Any errors or warnings encountered during the [installation process](#installation-procedure) are documented here, with their corresponding solutions. This list is not exhaustive; we've likely only encountered a subset of possible issues during our own installations and builds. **If you encounter a problem not documented here, please contact the owner of this repository.** We will look into it and address the issue here.
 

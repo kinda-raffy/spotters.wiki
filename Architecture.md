@@ -1,4 +1,4 @@
-This section outlines Spotters' conceptual structure, the relationships between each component and the flow of execution. It is not mandatory information for [installing](Installation) or [executing](Execution) the project. This is not a technical overview; it only covers Spotters' architecture at a high level, and does not detail its implementation. Plans for future developments are also outlined where appropriate.
+This section outlines Spotters' conceptual structure, the relationships between each component and the flow of execution. It is not mandatory information for [installing](Installation) or [executing](Execution) the project. This is not a technical overview; it only covers Spotters' architecture at a high level, and only briefly mentions certain implementation details. Plans for future developments are also outlined where appropriate.
 
 - [**System Overview**](#system-overview)
  - [**Sensor Relay**](#sensor-relay)
@@ -41,7 +41,7 @@ The control module is an abstraction over a real world user that is using Spotte
 
 ### **Conductor Module**
 
-The conductor manages Spotters' high level operations and, in doing so, aims to maintain a healthy system status. It does this by taking the robot status (the state of and its position within the map, SLAM status, etc.) and enacting the most contextually appropriate behaviour. For example, the conductor manages the robot's understanding of and position inside its environment and, if localisation is lost, initiates recovery behaviours to regain or rebuild this understanding. Possible behaviours also account for initialisation, where the robot will incrementally rotate and move around to generate a new map when one doesn't exist, usually after the robot boots up. After mapping the navigable environment, the conductor forwards the goal position to the navigator. Behaviours are only partially implemented at present due to previous time constraints; those that exist are detailed as part of the navigator module.
+The conductor manages Spotters' high level operations and, in doing so, aims to maintain a healthy system status. It does this by taking the robot status (the state of and its position within the map, SLAM status, etc.) and enacting the most contextually appropriate behaviour. For example, the conductor manages the robot's understanding of and position inside its environment and, if localisation is lost, initiates recovery behaviours to regain or rebuild this understanding. The recovery process is detailed as part of the navigator module. Possible behaviours also account for initialisation, where the robot will incrementally rotate and move around to generate a new map when one doesn't exist, usually after the robot boots up. After mapping the navigable environment, the conductor forwards the goal position to the navigator. Behaviours are only partially implemented at present due to previous time constraints.
 
 ### **Navigator**
 

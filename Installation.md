@@ -173,4 +173,4 @@ The build process is resource intensive, and you may encounter errors such as `c
 
 ### **Build Warnings**
 
-Some dependencies use deprecated modules which could raise warnings during the build process. These are not critical in our experience; we believe it safe to ignore these warnings for the moment.
+Some dependencies use deprecated modules which could raise warnings during the build process. These are not critical in our experience; we believe it safe to ignore these warnings for the moment; we will address them when we have a chance.

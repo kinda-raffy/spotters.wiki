@@ -21,11 +21,11 @@ Spotters is composed of distributed components, where computation is spread acro
 
 > Note: struck out text indicates that a feature is not yet implemented due to time constraints.
 
-The sensor relay is responsible for wirelessly transmitting visual and control data at high frequency and with low latency. The relay uses Spot's internal router to speak with the compute server, where data is processed and converted into robot movement commands. These commands are then passed to Spot's internal computer using remote procedure calls defined by the Boston Dynamics SDK.
+The sensor relay is responsible for wirelessly transmitting visual and control data at high frequency and with low latency. The relay uses Spot's internal router to speak with the compute server, where data is processed and converted into robot movement commands. These commands are then passed to Spot's internal computer using remote procedure calls defined by the Boston Dynamics SDK. Each of these primary nodes are outlined in more detail below.
 
 ## **Sensor Relay**
 
-Currently, the sensor relay transmits a live video feed alongside device gyroscope and accelerometer data. A planned expansion of the sensor relay will also incorporate a device's microphone and speakers. The device representing the sensor relay must be mounted in front of the four screws on Spot's forehead to ensure proper dot projection and sensor fusion on the compute server. The sensor relay must be calibrated using either [OpenCV](http://wiki.ros.org/camera_calibration) (camera only) or [Kalibr](https://www.youtube.com/watch?v=rBT5O5TEOV4) (camera and IMU). Calibration allows Spotters to normalise images for consistent analysis across a diversity of lens and camera types. Kalibr performs additional calibartion of the IMU, and estimates the realtive transforamtions from the base camera frame and the IMU sensors on the sensor relay. The calibration files may be found under `spot_slam/config` under either Monocular or MonocularInertial and are read in through slam.launch under `launch/`. Proper calibration of sensor instruments is crucial for proper spatial operations. Calibration of some sensors, such as the MEMS-Gyroscope used by the sensor relay, is known to take upwards of 20 hours to account for the large noise and walk consistent with electornic gyroscopes.
+Currently, the sensor relay transmits a live video feed alongside device gyroscope and accelerometer data. Future plans for the sensor relay will also incorporate the device microphone and speakers. The sensor relay must be an iPhone for the moment, but will hopefully become more scalable and diverse in future.
 
 ## **Compute Server**
 

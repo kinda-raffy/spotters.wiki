@@ -1,4 +1,6 @@
- - [**System Overview**](#system-overview)
+This section outlines Spotters' conceptual structure, the relationships between each component and the flow of execution. It is not mandatory information for configuring or executing the project.
+
+- [**System Overview**](#system-overview)
  - [**Sensor Relay**](#sensor-relay)
  - [**Compute Server**](#compute-server)
    - [**User Control**](#user-control)

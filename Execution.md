@@ -1,8 +1,15 @@
-The execution process will differ slightly depending on the input devices used. The current process highlights the methodology required to use the sensor relay on iPhones. If the Spot Cam is being used, the [Connect to SensorRelay](#connect-to-sensorrelay) may be skipped.
+The execution process will differ slightly depending on the input devices used. The current process highlights the methodology required to use the sensor relay on iPhones. If the Spot Cam is being used, the [Connect to Sensor Relay](#connect-to-sensor-relay) section may be skipped.
 
-### **Connect to SensorRelay**
+- [Execution Procedure]
+  - [Connect to Sensor Relay](#connect-to-sensor-relay)
 
-Open the `Spot SensorRelay` on your iPhone device and, on your Ubuntu machine, create a dummy webcam device with the first command below. Next, use the second command to identify the device ID of the dummy webcam. The id will be listed in the `/dev/video[id]` format.
+## **Execution Prodecure**
+
+This section details the steps required to start and begin using the Spotters project. These steps are subject to change later in development.
+
+### **Connect to Sensor Relay**
+
+Open the `Spot SensorRelay` app on your iPhone device and, on your Ubuntu machine, create a dummy webcam device with the first command below. Next, use the second command to identify the device ID of the dummy webcam. The id will be listed in the `/dev/video[id]` format.
 
 ```bash
 $ sudo modprobe v4l2loopback

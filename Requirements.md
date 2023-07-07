@@ -16,7 +16,7 @@ Spotters has been designed for universal access and applicability across robotic
 
 - A Boston Dynamics Spot robot. This is not technically required for the VSLAM section of the project, since this can be executed using just an iPhone camera for now, but the navigation stack is specifically tailored to the Spot platform.
 - A monocular pinhole camera is required as the primary video input for our SLAM algorithm. Although our project will eventually support different platforms, for now an iOS 16 device should be used as the camera.
-- An `x86-64` processor. Spotters may be able to run on `ARM64` processors, but we cannot make any guarantees.
+- All testing has been done using an `x86-64` processor. Spotters may be able to run on `ARM64` processors, but we cannot make any guarantees.
 
 We have partially completed integration of corresponding IMU (Internal Measurement Unit) data, so this capability remains on the horizon. This integration would substantially improve our mapping capabilities, but would require a camera device with accessible IMU data. All iPhones should qualify for use in this respect. This project was designed for relative computational efficiency when compared against existing navigation libraries; we have successfully demonstrated basic autonomous navigation from a simple laptop CPU. That being said, GPU integration remains a future goal of ours, among numerous others detailed [elsewhere](#extension).
 

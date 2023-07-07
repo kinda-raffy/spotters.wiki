@@ -21,11 +21,11 @@ Spotters is composed of distributed components, where computation is spread acro
 
 > Note: struck out text indicates that a feature is not yet implemented due to time constraints.
 
-The sensor relay represents a device (in our case, an iPhone) responsible for wirelessly transmitting visual and control data at high frequency and with low latency. The control data is derived from the device's internal measurement unit (IMU), which is not fully integrated at present. The relay uses Spot's internal router to speak with the compute server, where data is processed and converted into robot movement commands. These commands are then passed to Spot's internal computer using remote procedure calls defined by the Boston Dynamics SDK. Each of these primary nodes are outlined in more detail below.
+The sensor relay is responsible for wirelessly transmitting visual and control data at high frequency and with low latency. The relay uses Spot's internal router to speak with the compute server, where data is processed and converted into robot movement commands. These commands are then passed to Spot's internal computer using remote procedure calls defined by the Boston Dynamics SDK. Each of these primary nodes are outlined in more detail below.
 
 ## **Sensor Relay**
 
-Currently, the sensor relay transmits a live video feed alongside device gyroscope and accelerometer data. Future plans for the sensor relay will also incorporate the device microphone and speakers. The sensor relay must be an iPhone for the moment, but will hopefully become more scalable and diverse in future.
+The sensor relay is a device (an iPhone, in our case) that transmits a live video feed alongside device gyroscope and accelerometer data from the internal measurement unit (IMU), which is not fully integrated yet. Future plans for the sensor relay will finish this integration, and also incorporate the device microphone and speakers for receiving and echoing commands. The sensor relay must be an iPhone for the moment, but will hopefully become more scalable and diverse in future.
 
 ## **Compute Server**
 

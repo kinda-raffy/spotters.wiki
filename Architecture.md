@@ -79,4 +79,6 @@ The movement module is responsible for all motor movement on the spot robot by t
 
 ## **Safety and Robot Control**
 
-The Safety & Robot Control module is encompassed by our fork of `spot_ros`, namely `spot_driver`, `spot_description` and `spot_msgs`. This module is primarily responsible for low-level application details such as holding and managing lease, eStops, responding to heart-beat messages and controlling motor power authority. Our fork extends the tf tree to encompass frames required by the spotters program. This is a breaking change and the fork should be continously integrated as the parent repository gets updated.
+The Safety & Robot Control module is encompassed by our fork of `spot_ros`, namely `spot_driver`, `spot_description` and `spot_msgs`. This module is primarily responsible for low-level application details such as holding and managing lease, eStops, responding to heart-beat messages and controlling motor power authority. Our fork extends the tf tree to encompass frames required by the spotters program. This is a breaking change and the fork should be continously integrated as the parent repository gets updated. An overview of the modified TF tree is shown below as reference.
+
+<img width="1172" alt="TF-Tree" src="https://github.com/kinda-raffy/spotters/assets/81792786/db77a8ea-07fb-4bca-9014-5228fa7b8a76">

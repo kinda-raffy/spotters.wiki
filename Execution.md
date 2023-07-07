@@ -1,10 +1,10 @@
 The execution process will differ slightly depending on the input devices used. The current process highlights the methodology required to use the sensor relay on iPhones. If the Spot Cam is being used, the [Connect to Sensor Relay](#connect-to-sensor-relay) section may be skipped.
 
-- [Execution Procedure](#execution-procedure)
-  - [Connect to Sensor Relay](#connect-to-sensor-relay)
-  - [Start Spotters](#start-spotters)
-- [Known Issues](#known-issues)
-  - [USB Cam Timeout](#usb-cam-timeout)
+- [**Execution Procedure**](#execution-procedure)
+  - [**Connect to Sensor Relay**](#connect-to-sensor-relay)
+  - [**Start Spotters**](#start-spotters)
+- [**Known Issues**](#known-issues)
+  - [**USB Cam Timeout**](#usb-cam-timeout)
 
 ## **Execution Prodecure**
 
@@ -37,7 +37,7 @@ To run the Spotters project, use the following command to run all required nodes
 roslaunch spot_compose up.launch
 ```
 
-### **Known Issues**
+## **Known Issues**
 
 These are the errors we have encountered during our testing and their fixes is not exhaustive, and will likely grow as the project grows.
 

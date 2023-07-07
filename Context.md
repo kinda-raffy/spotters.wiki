@@ -1,6 +1,11 @@
 This section contains some contextual, but not strictly required, information about the project. For the moment, these subjects are limited. However, we expect them to multiply as the project grows in scope and capability.
 
-## **Submodules**
+- [**Structure**](#structure)
+  - [**Submodules**](#submodules)
+
+## **Structure**
+
+### **Submodules**
 
 Some of the project dependencies are installed as submodules in the repository. This is due to the rolling release of these dependencies, namely the `spot_ros` and `spot_wrapper` packages. Since the hardware and software of the Spot platform will change over time, these dependencies need to be continuously updated and integrated to enable Spotters to interface with the most recent Boston Dynamics SDK.
 

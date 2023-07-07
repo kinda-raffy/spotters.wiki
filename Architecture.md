@@ -29,7 +29,7 @@ The sensor relay is a device (an iPhone, in our case) that transmits a live vide
 
 ## **Compute Server**
 
-The compute server represents the primary computer running both the Spotters program and roscore. An internal architectural diagram below describes the primary workings of the compute server.
+The compute server represents the primary computer running both `roscore` and the Spotters program. The architectural diagram below describes the internal organisation of and movement of information through the compute server.
 
 <p align="center">
 <img width="1269" alt="Architectural_Overview" src="https://github.com/kinda-raffy/spotters/assets/81792786/65b9e9bc-be13-427f-9109-4ab4db969903">

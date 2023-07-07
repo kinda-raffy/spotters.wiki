@@ -1,4 +1,4 @@
-The execution process will differ slightly depending on the input devices used. The current process highlights the methodology required to use the sensor relay on iPhones. If the Spot Cam is being used, the [Connect to Sensor Relay](#connect-to-sensor-relay) section may be skipped.
+**Ensure that the [requirements](#Requirements) have been met and [installation](#Installation) completed before proceeding with this section.** The execution process will differ slightly depending on the input devices used. The current process highlights the methodology required to use the sensor relay on iPhones. If the Spot Cam is being used, the [Connect to Sensor Relay](#connect-to-sensor-relay) section may be skipped.
 
 - [**Execution Procedure**](#execution-procedure)
   - [**Connect to Sensor Relay**](#connect-to-sensor-relay)

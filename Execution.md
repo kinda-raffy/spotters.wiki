@@ -47,18 +47,18 @@ Occurs when the network between the sensor relay and the primary compute server 
 
 #### GStreamer connectivity issues
 
-In cases where gstreamer fails to connect to the sensor relay broadcast, follow the given checklist.
+In cases where `gstreamer` fails to connect to the sensor relay broadcast, follow this checklist:
 
 - Ensure the sensor relay is running and broadcasting.
-- Ensure the command is syntactically correct.
-- Ensure the `ip` and `port` is correct.
+- Check for any typos in the command.
+- Make sure that the `ip` and `port` are both correct.
 - Ensure the primary compute server is on the same network as the sensor relay.
 
 If the error persists after going through the above points, restart the sensor relay app. On iOS, this may be done by swiping up to the app drawer and flicking the sensor relay up from the screen. Afterwards, relaunch the app.
 
 From our experience, all errors are resolved by restarting the app and re-running the pipeline.
 
-In rare circumstances this does not resolve the error, remove the dummy camera device using `sudo modprobe -r v4l2loopback` and go through the [Connect to SensorRelay](#connect-to-sensorrelay) instructions again.
+In rare circumstances this does not resolve the error, remove the dummy camera device using `sudo modprobe -r v4l2loopback` and go through the [Connect to Sensor Relay](#connect-to-sensor-relay) instructions again.
 
 #### **Octomap Errors (RANSAC)**
 

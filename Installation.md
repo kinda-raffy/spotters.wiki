@@ -1,4 +1,4 @@
-This section details the project installation and initialisation; **please ensure the project [requirements](Requirements) are met before proceeding.** Known errors and their solutions are outlined in the [issues](#known-issues) section below. We have also provided an [installation script](install.bash) which performs the entire installation process outlined below; we strongly recommend performing installation manually to begin with. Once installation is complete, you are ready for [execution](execution.md).
+This section details the project installation and initialisation; **please ensure the project [requirements](Requirements) are met before proceeding.** Known errors and their solutions are outlined in the [issues](#known-issues) section below. We have also provided an [installation script](install.bash) which performs the entire installation process outlined below; we strongly recommend performing installation manually to begin with. Once installation is complete, you are ready for [execution](Execution).
 
   - [**Installation Procedure**](#installation-procedure)
     - [**Installation Script**](#installation-script)

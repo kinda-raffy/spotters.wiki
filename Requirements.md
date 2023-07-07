@@ -8,7 +8,7 @@ This section outlines the prerequisites for installing and executing the Spotter
     - [**Spot Cam**](#spot-cam)
   - [**Software**](#software)
     - [**Ubuntu**](#ubuntu)
-    - [**ROS and Build Tools**](#ros-and-build-tools)
+    - [**ROS and Build Tools**](#ros-&-build-tools)
 
 ## **Hardware**
 
@@ -66,7 +66,7 @@ $ sudo apt purge libreoffice*
 $ sudo apt-get purge rhythmbox rhythmbox-plugins
 ```
 
-### **ROS and Build Tools**
+### **ROS & Build Tools**
 
 The project has been tested on a full ROS Noetic installation, which needs to be acquired by either following the [website installation instructions](http://wiki.ros.org/noetic/Installation/Ubuntu) or using the commands outlined below.
 ```bash

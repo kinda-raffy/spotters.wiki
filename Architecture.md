@@ -1,4 +1,4 @@
-This section outlines Spotters' conceptual structure, the relationships between each component and the flow of execution. It is not mandatory information for configuring or executing the project.
+This section outlines Spotters' conceptual structure, the relationships between each component and the flow of execution. It is not mandatory information for [configuring](Installation) or [executing](Execution) the project.
 
 - [**System Overview**](#system-overview)
  - [**Sensor Relay**](#sensor-relay)

@@ -1,7 +1,7 @@
 **Ensure the [requirements](Requirements) have been met and the [installation](Installation) completed before proceeding with this section.** The execution process will differ slightly depending on the input devices used. The current process highlights the methodology required to use the sensor relay on iPhones. If the Spot Cam is being used, the [Connect to Sensor Relay](#connect-to-sensor-relay) section may be skipped.
 
 - [**Execution Procedure**](#execution-procedure)
-  - [**Mounting the Sensor Relay**](#mounting-the-sensor-relay)
+  - [**Calibrating and Mounting the Sensor Relay**](#calibrating-and-mounting-the-sensor-relay)
   - [**Connect to Sensor Relay**](#connect-to-sensor-relay)
   - [**Start Spotters**](#start-spotters)
 - [**Known Issues**](#known-issues)
@@ -14,7 +14,7 @@
 
 This section details the steps required to start and begin using the Spotters project. These steps are subject to change later in development.
 
-### **Mounting the Sensor Relay**
+### **Calibrating and Mounting the Sensor Relay**
 
 The device representing the sensor relay (an iPhone, in our case) must be mounted in front of the four screws on Spot's forehead to ensure proper dot projection and sensor fusion (fusion depth sensor and VSLAM point clouds, which is only partially implemented at the moment) on the compute server. There is no standard mounting strategy, but the relay device should be as perpendicular to Spot's back as possible. The sensor relay must be calibrated using either [OpenCV](http://wiki.ros.org/camera_calibration) for the camera only, or [Kalibr](https://www.youtube.com/watch?v=rBT5O5TEOV4) for both the camera and IMU. Calibration allows Spotters to normalise images for consistent analysis across different lens and camera types. Kalibr performs additional calibration of the IMU, and estimates the relative kinematic transforamtions from the base camera frame and the sensor relay IMU. [Calibration files](https://github.com/kinda-raffy/spotters/tree/main/workspace/src/spot_slam/config) are included for both Monocular and MonocularInertial setups (where the latter also incorporates IMU data) and are read in the [SLAM launch file](https://github.com/kinda-raffy/spotters/blob/main/workspace/src/spot_slam/launch/slam.launch). Proper calibration of sensor devices is crucial for accurate spatial operations. Calibration of some sensors, such as the MEMS-Gyroscope used by the sensor relay, is known to take upwards of 20 hours to account for the significant noise and walk typical of electronic gyroscopes.
 

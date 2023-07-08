@@ -27,7 +27,7 @@ $ sudo modprobe v4l2loopback
 $ v4l2-ctl --list-devices
 ```
 
-Then, define a pipeline to decode and convert the broadcasted stream from the sensor relay into the dummy device. Make sure to substitute in your respective `ip` and `port` values.
+Then, define a pipeline to decode and convert the broadcasted stream from the sensor relay into the dummy device. Make sure to substitute in the respective `ip` and `port` values listed in the app.
 
 ```bash
 $ gst-launch-1.0 souphttpsrc location=http://[ip]:[port]/rgb ! jpegdec ! videoconvert ! v4l2sink device=/dev/video[number]

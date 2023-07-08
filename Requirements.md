@@ -34,6 +34,8 @@ The Spot SensorRelay is a custom made iOS application that ensures proper satisf
 
 The sensor relay contains IMU drivers developed in-house to enable the use of mobile MEMS Gyroscopes and mobile accelerometers with the ROS ecosystem. Unfortunately, IMU calibration requires thorough calibration using the Kalibr toolset, which is something the group ran out of time for in the last few days.
 
+The sensor relay must be calibrated using either [OpenCV](http://wiki.ros.org/camera_calibration) for the camera only, or [Kalibr](https://www.youtube.com/watch?v=rBT5O5TEOV4) for both the camera and IMU. Calibration allows Spotters to normalise images for consistent analysis across different lens and camera types. Kalibr performs additional calibration of the IMU, and estimates the relative kinematic transforamtions from the base camera frame and the sensor relay IMU. [Calibration files](https://github.com/kinda-raffy/spotters/tree/main/workspace/src/spot_slam/config) are included for both Monocular and MonocularInertial setups (where the latter also incorporates IMU data) and are read in the [SLAM launch file](https://github.com/kinda-raffy/spotters/blob/main/workspace/src/spot_slam/launch/slam.launch). Proper calibration of sensor devices is crucial for accurate spatial operations. Calibration of some sensors, such as the MEMS-Gyroscope used by the sensor relay, is known to take upwards of 20 hours to account for the significant noise and walk typical of electronic gyroscopes.
+
 ### **Onboard cameras**
 
 Due to hardware limitations, Spot's onboard cameras fail to meet the project's base camera requirements and may not be used for localisation.

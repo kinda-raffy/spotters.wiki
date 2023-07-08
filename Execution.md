@@ -33,9 +33,7 @@ Then, define a pipeline to decode and convert the broadcasted stream from the se
 $ gst-launch-1.0 souphttpsrc location=http://[ip]:[port]/rgb ! jpegdec ! videoconvert ! v4l2sink device=/dev/video[number]
 ```
 
-A `new clock` message will be outputted upon successful execution of the pipeline. For all other outputs, refer to [Execution Issues](#execution-issues).
-
-Before starting the Spotters project, ensure the video device id is correct in `spot_slam/launch/camera.launch`.
+A `new clock` message will be outputted upon successful execution of the pipeline. For all other outputs, refer to [Execution Issues](#execution-issues). Before starting the Spotters project, ensure the video device id is correct in `spot_slam/launch/camera.launch`.
 
 ### **Start Spotters**
 

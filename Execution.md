@@ -1,6 +1,7 @@
 **Ensure the [requirements](Requirements) have been met and the [installation](Installation) completed before proceeding with this section.** The execution process will differ slightly depending on the input devices used. The current process highlights the methodology required to use the sensor relay on iPhones. If the Spot Cam is being used, the [Connect to Sensor Relay](#connect-to-sensor-relay) section may be skipped.
 
 - [**Execution Procedure**](#execution-procedure)
+  - [**Mounting the Sensor Relay**](#mounting-the-sensor-relay)
   - [**Connect to Sensor Relay**](#connect-to-sensor-relay)
   - [**Start Spotters**](#start-spotters)
 - [**Known Issues**](#known-issues)
@@ -12,6 +13,10 @@
 ## **Execution Prodecure**
 
 This section details the steps required to start and begin using the Spotters project. These steps are subject to change later in development.
+
+### **Mounting the Sensor Relay**
+
+The device representing the sensor relay (an iPhone, in our case) must be mounted in front of the four screws on Spot's forehead to ensure proper dot projection and sensor fusion on the compute server. The sensor relay must be calibrated using either [OpenCV](http://wiki.ros.org/camera_calibration) (camera only) or [Kalibr](https://www.youtube.com/watch?v=rBT5O5TEOV4) (camera and IMU). Calibration allows Spotters to normalise images for consistent analysis across a diversity of lens and camera types. Kalibr performs additional calibartion of the IMU, and estimates the realtive transforamtions from the base camera frame and the IMU sensors on the sensor relay. The calibration files may be found under spot_slam/config under either Monocular or MonocularInertial and are read in through slam.launch under launch/. Proper calibration of sensor instruments is crucial for proper spatial operations. Calibration of some sensors, such as the MEMS-Gyroscope used by the sensor relay, is known to take upwards of 20 hours to account for the large noise and walk consistent with electornic gyroscopes.
 
 ### **Connect to Sensor Relay**
 

@@ -108,13 +108,13 @@ The following dependencies enable video streaming from the SensorRelay app to th
 $ sudo apt install v4l-utils v4l2loopback-dkms gstreamer1.0-tools
 ```
 
-Finally, clean build the `spotters` library using the `cbuildspt` command, defined in our custom `.setup.bash` script and outlined [in the utilities section](utilities.md). Building requires a significant computational resources and the build will fail if your machine does not have enough memory. In the event of a build failure, refer to the [errors and known issues](#build-errors) below.
+Finally, clean build the `spotters` library using the `cbuildspt` command, defined in our custom `.setup.bash` script and outlined [in the utilities section](Utilities). Building requires a significant computational resources and the build will fail if your machine does not have enough memory. In the event of a build failure, refer to the [errors and known issues](#build-errors) below.
 
 ```bash
 $ cbuildspt
 ```
 
-This concludes the project installation; for a guide running the project, please see the [execution](#execution) section.
+This concludes the project installation; for a guide running the project, please see the [execution](Execution) section.
 
 ### **Installation Script**
 
